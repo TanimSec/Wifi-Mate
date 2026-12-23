@@ -2,6 +2,18 @@
 
 A Claude Code skill for your own network gear: home routers, Wi-Fi access points and firewalls. Give it a photo or a model name and it works out how to get into the device. Then it does one of two jobs.
 
+**Contents:** [Two jobs](#1-privacy-and-security-check-read-only) · [Supported devices](#supported-devices) · [Step-by-step guide](#step-by-step-guide) · [How it gets in](#how-it-gets-in) · [Safety rules](#safety-rules) · [Site X-ray](#bonus-site-x-ray) · [Files](#files)
+
+```mermaid
+flowchart TD
+  P[Photo or model name] --> F[Find the device<br/>on your network] --> L[You save the password<br/>in your system's store]
+  L --> J{Which job?}
+  J -- privacy --> R[Read-only check] --> RP[Report with fixes]
+  J -- speed --> B[Back up and test speed] --> Y{Your yes?}
+  Y -- yes --> C[Change one setting] --> T[Test again]
+  Y -- no --> K[Nothing changes]
+```
+
 ## 1. Privacy and security check (read-only)
 
 - Every device your router or AP remembers, and which are online
@@ -148,11 +160,19 @@ Copy one of these into Claude Code (or claude.ai) along with your photo:
 
 ## How it gets in
 
-It tries these in order:
-1. An official API
-2. An open-source library or Home Assistant integration
-3. The admin page's own JavaScript
-4. Read-only SSH, only after you say yes
+It tries these in order and stops at the first that works:
+
+```mermaid
+flowchart LR
+  A[1. Official API] --> B[2. Open-source library or<br/>Home Assistant integration] --> C[3. The admin page's<br/>own JavaScript] --> D[4. Read-only SSH<br/>only after your yes]
+```
+
+```mermaid
+flowchart LR
+  S[(System password store)] --> C[Claude Code on your computer]
+  C <--> D[Router, access point or firewall]
+  C --> M[mask.py hides<br/>private details] --> O[What you see]
+```
 
 Passwords and API keys go into your system's password store (Keychain, Windows Credential Manager or `secret-tool`). They never go in the chat.
 
@@ -237,3 +257,8 @@ The report is saved to `runs/test/report.html`.
 | `scripts/dns-check.sh` | Shows who answers your DNS lookups |
 | `scripts/mask.py` | Masks private details in any output |
 | `site-xray/` | The Site X-ray skill (website privacy check) |
+
+
+## Contact
+
+Made by **Tasnim Rahman Tanim** · [GitHub](https://github.com/TanimSec) · [LinkedIn](https://www.linkedin.com/in/contacttasnimrahmantanim)
